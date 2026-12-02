@@ -43,10 +43,20 @@ export EIA_API_KEY=...      # US weekly gasoline supplied (sensitivity analysis 
 make data
 ```
 
-Note: rebuilding the panels from the current public source files yields a
-slightly larger US panel (130,407 state-days / 273,427 deaths) than the
-committed panel used for the reported results (129,897 / 272,586); the rate
-ratios reproduce.
+Note on sample sizes: the assembled US panel (`fars_state_day.csv` on the
+full state x day grid) covers 51 units (50 states and DC) x 2,557 days =
+130,407 state-days and 273,427 FARS deaths. The distributed-lag model needs
+10 days of lag history, so the first 10 days of 2016 (510 state-days,
+841 deaths) are not in the estimation sample, which has 129,897 state-days
+and 272,586 deaths (`output/us_model_summary.txt`).
+
+Note on source vintages: `make all` reproduces the reported results from the
+committed `data/processed` panels. `make data` re-downloads the sources. FARS
+(files dated February-June 2026) rebuilds `fars_state_day.csv` byte-for-byte.
+NOAA revises GHCN-Daily continuously, so a rebuild from current GHCN files
+gives slightly different temperatures (mean absolute difference about
+0.01 degC as of December 2026), and the +9 degC rate ratios then move by at
+most 0.002.
 
 ## Data sources (all public)
 
